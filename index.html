@@ -1,0 +1,650 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Noël Magique - Découvrez nos Guides Cadeaux</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --christmas-red: #C41E3A;
+            --christmas-green: #2F5233;
+            --gold: #FFD700;
+            --silver: #C0C0C0;
+            --snow-white: #FFFAFA;
+            --warm-brown: #8B4513;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        /* Header Styles */
+        .navbar {
+            background: linear-gradient(135deg, var(--christmas-red) 0%, #8B0000 100%);
+            padding: 1rem 0;
+            box-shadow: 0 4px 15px rgba(196, 30, 58, 0.3);
+        }
+
+        .navbar-brand {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--gold) !important;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .navbar-nav .nav-link {
+            color: white !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: var(--gold) !important;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--christmas-green) 0%, #1a3d1f 100%);
+            color: white;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '❄️';
+            position: absolute;
+            font-size: 8rem;
+            opacity: 0.1;
+            top: 10%;
+            left: 5%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-section::after {
+            content: '🎄';
+            position: absolute;
+            font-size: 10rem;
+            opacity: 0.15;
+            bottom: 10%;
+            right: 5%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            background: linear-gradient(45deg, var(--gold), var(--silver));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Articles Grid */
+        .articles-grid {
+            padding: 80px 0;
+            background: var(--snow-white);
+        }
+
+        .article-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            margin-bottom: 2rem;
+            border: 2px solid transparent;
+        }
+
+        .article-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(196, 30, 58, 0.2);
+            border-color: var(--gold);
+        }
+
+        .article-header {
+            height: 200px;
+            background: linear-gradient(45deg, var(--christmas-red), var(--christmas-green));
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .article-emoji {
+            font-size: 4rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-15px); }
+            60% { transform: translateY(-8px); }
+        }
+
+        .article-content {
+            padding: 2rem;
+        }
+
+        .article-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--christmas-green);
+            margin-bottom: 1rem;
+        }
+
+        .article-description {
+            color: #6c757d;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-count {
+            background: var(--gold);
+            color: var(--christmas-green);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: bold;
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+
+        /* Page management */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Articles page styles */
+        .articles-page {
+            padding: 50px 0;
+            background: var(--snow-white);
+        }
+
+        .back-btn {
+            background: var(--christmas-green);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            background: var(--christmas-red);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Product Cards */
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border-left: 5px solid var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateX(10px);
+            border-left-color: var(--christmas-red);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+        }
+
+        .product-number {
+            background: var(--christmas-red);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--christmas-green);
+            margin-bottom: 1rem;
+        }
+
+        .product-price {
+            background: var(--gold);
+            color: var(--christmas-green);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: var(--christmas-green);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--christmas-red);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            .article-card {
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="showHome()">
+                <i class="fas fa-gift"></i> Blog Noël Magique
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" onclick="showHome()">
+                            <i class="fas fa-home"></i> Accueil
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" onclick="showArticles()">
+                            <i class="fas fa-newspaper"></i> Articles
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page active">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container text-center">
+                <h1 class="hero-title">Blog Noël Magique</h1>
+                <p class="lead mb-4" style="font-size: 1.3rem;">Découvrez 10 guides complets avec 100 idées cadeaux pour un Noël parfait</p>
+                <button onclick="showArticles()" class="btn btn-warning btn-lg" style="padding: 1rem 2rem; border-radius: 25px;">
+                    <i class="fas fa-star"></i> Découvrir nos Articles
+                </button>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-3 stat-item">
+                        <h3>10</h3>
+                        <p>Guides Thématiques</p>
+                    </div>
+                    <div class="col-md-3 stat-item">
+                        <h3>100</h3>
+                        <p>Produits Sélectionnés</p>
+                    </div>
+                    <div class="col-md-3 stat-item">
+                        <h3>24/7</h3>
+                        <p>Inspiration Noël</p>
+                    </div>
+                    <div class="col-md-3 stat-item">
+                        <h3>100%</h3>
+                        <p>Magie Garantie</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Articles Page -->
+    <div id="articles-page" class="page">
+        <section class="articles-page">
+            <div class="container">
+                <button class="back-btn" onclick="showHome()">
+                    <i class="fas fa-arrow-left"></i> Retour à l'accueil
+                </button>
+                
+                <h2 class="text-center mb-5" style="font-size: 2.5rem; color: var(--christmas-green);">
+                    <i class="fas fa-snowflake"></i> Nos Guides Cadeaux de Noël
+                </h2>
+                
+                <div class="row" id="articles-container">
+                    <!-- Articles will be generated here -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Individual Article Pages -->
+    <div id="article-detail-pages">
+        <!-- Individual article pages will be generated here -->
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Blog Noël Magique. Tous droits réservés. 🎄</p>
+            <p>Créé avec ❤️ pour des fêtes inoubliables</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Base de données des articles
+        const articles = [
+            {
+                id: 1,
+                title: "Cadeaux High-Tech 2025",
+                emoji: "📱",
+                description: "Les dernières innovations technologiques pour émerveiller vos proches",
+                products: [
+                    { name: "iPhone 15 Pro Max", price: "1199€", description: "Le smartphone ultime avec caméra révolutionnaire" },
+                    { name: "MacBook Air M3", price: "1299€", description: "Ultrabook parfait pour créatifs et professionnels" },
+                    { name: "AirPods Pro 3", price: "279€", description: "Son spatial et réduction de bruit avancée" },
+                    { name: "Apple Watch Series 9", price: "449€", description: "Montre connectée avec ECG et suivi santé" },
+                    { name: "iPad Pro 12.9", price: "1099€", description: "Tablette professionnelle avec écran Liquid Retina" },
+                    { name: "PlayStation 5 Pro", price: "699€", description: "Console next-gen avec ray tracing 8K" },
+                    { name: "Samsung Galaxy S24 Ultra", price: "1299€", description: "Smartphone Android premium avec S Pen" },
+                    { name: "Nintendo Switch OLED", price: "349€", description: "Console portable avec écran OLED vibrant" },
+                    { name: "Tesla Cybertruck 1:10", price: "399€", description: "Modèle réduit radiocommandé du pick-up futuriste" },
+                    { name: "Meta Quest 3", price: "549€", description: "Casque VR nouvelle génération" }
+                ]
+            },
+            {
+                id: 2,
+                title: "Jouets Enfants 2025",
+                emoji: "🧸",
+                description: "Sélection de jouets éducatifs et amusants pour tous les âges",
+                products: [
+                    { name: "LEGO Creator Expert Big Ben", price: "249€", description: "Maquette détaillée de 4163 pièces" },
+                    { name: "Barbie Dreamhouse Adventures", price: "199€", description: "Maison de rêve connectée avec 10 pièces" },
+                    { name: "Hot Wheels Ultimate Garage", price: "129€", description: "Garage 8 niveaux avec ascenseur et requin" },
+                    { name: "Playmobil Château des Princesses", price: "179€", description: "Château féerique avec 3 princesses" },
+                    { name: "Nerf Elite 2.0 Commander", price: "49€", description: "Blaster motorisé avec 30 fléchettes" },
+                    { name: "Monopoly Voice Banking", price: "39€", description: "Monopoly vocal avec Mr. Monopoly" },
+                    { name: "Rubik's Cube Connected", price: "89€", description: "Cube connecté avec app d'apprentissage" },
+                    { name: "Baby Yoda Animatronique", price: "79€", description: "Peluche interactive avec 25 sons" },
+                    { name: "Pokémon Épée Bouclier", price: "59€", description: "Jeu vidéo Nintendo Switch" },
+                    { name: "Trottinette électrique enfant", price: "299€", description: "Trottinette 15 km/h pour 6-12 ans" }
+                ]
+            },
+            {
+                id: 3,
+                title: "Mode & Beauté Femme",
+                emoji: "💄",
+                description: "Tendances mode et cosmétiques pour elle",
+                products: [
+                    { name: "Sac Hermès Birkin Mini", price: "8999€", description: "Sac iconique en cuir Togo" },
+                    { name: "Parfum Chanel N°5", price: "89€", description: "Parfum mythique 50ml" },
+                    { name: "Palette Fenty Beauty", price: "59€", description: "12 fards à paupières universels" },
+                    { name: "Boots Isabel Marant", price: "695€", description: "Bottines à talons compensés" },
+                    { name: "Montre Cartier Tank", price: "2890€", description: "Montre élégante acier et or" },
+                    { name: "Trench Burberry", price: "1890€", description: "Imperméable classique beige" },
+                    { name: "Rouge à lèvres Dior", price: "37€", description: "Rouge couture longue tenue" },
+                    { name: "Écharpe Louis Vuitton", price: "490€", description: "Écharpe soie monogramme" },
+                    { name: "Crème La Mer", price: "189€", description: "Crème hydratante miracle 30ml" },
+                    { name: "Bijoux Tiffany & Co", price: "295€", description: "Collier argent avec pendentif cœur" }
+                ]
+            },
+            {
+                id: 4,
+                title: "Style & Accessoires Homme",
+                emoji: "👔",
+                description: "Élégance masculine et accessoires tendance",
+                products: [
+                    { name: "Costume Hugo Boss", price: "899€", description: "Costume 2 pièces laine vierge" },
+                    { name: "Montre Rolex Submariner", price: "8950€", description: "Montre de plongée acier inoxydable" },
+                    { name: "Parfum Tom Ford", price: "129€", description: "Oud Wood 50ml" },
+                    { name: "Chaussures Louboutin", price: "795€", description: "Richelieu cuir noir semelle rouge" },
+                    { name: "Portefeuille Montblanc", price: "295€", description: "Portefeuille cuir saffiano" },
+                    { name: "Cravate Hermès", price: "190€", description: "Cravate soie imprimée" },
+                    { name: "Lunettes Ray-Ban Aviator", price: "169€", description: "Lunettes soleil pilote or" },
+                    { name: "Mallette Louis Vuitton", price: "2890€", description: "Attaché-case cuir épi noir" },
+                    { name: "Chemise sur-mesure", price: "189€", description: "Chemise coton égyptien personnalisée" },
+                    { name: "Boutons manchettes Cartier", price: "1290€", description: "Or blanc 18 carats" }
+                ]
+            },
+            {
+                id: 5,
+                title: "Maison & Décoration",
+                emoji: "🏠",
+                description: "Objets déco et mobilier pour embellir votre intérieur",
+                products: [
+                    { name: "Canapé Chesterfield", price: "2499€", description: "Canapé 3 places cuir véritable" },
+                    { name: "Lustre Cristal Baccarat", price: "4890€", description: "Lustre 12 branches cristal" },
+                    { name: "Tapis Persan authentique", price: "1899€", description: "Tapis noué main 200x300cm" },
+                    { name: "Table basse design", price: "899€", description: "Table marbre et acier brossé" },
+                    { name: "Miroir Vénitien", price: "695€", description: "Miroir baroque doré à l'or fin" },
+                    { name: "Vase Lalique", price: "589€", description: "Vase cristal gravé artisanal" },
+                    { name: "Coussin en soie", price: "89€", description: "Coussin brodé main Inde" },
+                    { name: "Horloge comtoise", price: "3500€", description: "Horloge ancienne restaurée" },
+                    { name: "Tableau huile sur toile", price: "1299€", description: "Œuvre originale artiste émergent" },
+                    { name: "Plante Monstera XXL", price: "199€", description: "Plante tropicale 1m50 avec cache-pot" }
+                ]
+            },
+            {
+                id: 6,
+                title: "Gastronomie & Délices",
+                emoji: "🍷",
+                description: "Saveurs d'exception pour les gourmets",
+                products: [
+                    { name: "Champagne Dom Pérignon", price: "189€", description: "Millésime 2013 coffret prestige" },
+                    { name: "Caviar Ossetra 50g", price: "299€", description: "Caviar d'exception avec nacre" },
+                    { name: "Chocolats Ladurée", price: "79€", description: "Assortiment 40 chocolats fins" },
+                    { name: "Foie gras entier", price: "89€", description: "Terrine 200g canard du Périgord" },
+                    { name: "Truffe noire du Périgord", price: "150€", description: "100g truffe fraîche melanosporum" },
+                    { name: "Coffret whisky Macallan", price: "450€", description: "Single malt 18 ans avec verres" },
+                    { name: "Huile d'olive Château", price: "45€", description: "Huile extra vierge première pression" },
+                    { name: "Épices rares du monde", price: "129€", description: "Coffret 12 épices d'exception" },
+                    { name: "Miel de Manuka", price: "89€", description: "Miel thérapeutique Nouvelle-Zélande" },
+                    { name: "Thé Pu-erh millésimé", price: "199€", description: "Thé rare vieilli 20 ans" }
+                ]
+            },
+            {
+                id: 7,
+                title: "Sport & Aventure",
+                emoji: "⚽",
+                description: "Équipements pour sportifs et aventuriers",
+                products: [
+                    { name: "Vélo électrique Trek", price: "3299€", description: "VTT électrique autonomie 80km" },
+                    { name: "Montre Garmin Fenix", price: "699€", description: "Montre GPS multisport tactique" },
+                    { name: "Skis K2 avec fixations", price: "899€", description: "Skis all-mountain expert" },
+                    { name: "Surf Quiksilver Pro", price: "649€", description: "Planche surf 6'2 performance" },
+                    { name: "Sac à dos Patagonia", price: "189€", description: "Sac trekking 65L étanche" },
+                    { name: "Chaussures trail Salomon", price: "159€", description: "Chaussures ultra-trail imperméables" },
+                    { name: "Tente 4 saisons", price: "599€", description: "Tente alpinisme 2 places" },
+                    { name: "Combinaison plongée", price: "299€", description: "Combinaison néoprène 5mm" },
+                    { name: "Raquettes tennis Babolat", price: "249€", description: "Raquette Pure Drive 2025" },
+                    { name: "Gants boxe Everlast", price: "79€", description: "Gants cuir professionnel 12oz" }
+                ]
+            },
+            {
+                id: 8,
+                title: "Art & Culture",
+                emoji: "🎨",
+                description: "Créations artistiques et culturelles uniques",
+                products: [
+                    { name: "Sculpture bronze Rodin", price: "15000€", description: "Réplique Le Penseur 30cm" },
+                    { name: "Lithographie Picasso", price: "2890€", description: "Œuvre originale signée numérotée" },
+                    { name: "Piano numérique Steinway", price: "4999€", description: "Piano 88 touches toucher lourd" },
+                    { name: "Violon artisanal", price: "1299€", description: "Violon 4/4 lutherie française" },
+                    { name: "Collection vinyles jazz", price: "599€", description: "50 vinyles jazz classiques" },
+                    { name: "Appareil photo Leica", price: "3999€", description: "Boîtier télémétrique M11" },
+                    { name: "Livre d'art Taschen", price: "199€", description: "Leonardo da Vinci édition XXL" },
+                    { name: "Chevalet professionnel", price: "299€", description: "Chevalet studio hêtre massif" },
+                    { name: "Palette artiste nacre", price: "149€", description: "Palette ovale nacre véritable" },
+                    { name: "Microscope collection", price: "899€", description: "Microscope optique binoculaire" }
+                ]
+            },
+            {
+                id: 9,
+                title: "Bien-être & Relaxation",
+                emoji: "🧘",
+                description: "Produits pour votre santé et votre sérénité",
+                products: [
+                    { name: "Spa gonflable Intex", price: "699€", description: "Jacuzzi 4 places chauffage intégré" },
+                    { name: "Tapis yoga premium", price: "89€", description: "Tapis liège naturel anti-dérapant" },
+                    { name: "Huiles essentielles bio", price: "149€", description: "Coffret 12 huiles certifiées" },
+                    { name: "Coussin méditation", price: "59€", description: "Zafu sarrasin bio housse lavable" },
+                    { name: "Diffuseur ultrasonique", price: "79€", description: "Diffuseur aromathérapie LED" },
+                    { name: "Appareil massage shiatsu", price: "299€", description: "Fauteuil massant chauffant" },
+                    { name: "Bougie parfumée Diptyque", price: "68€", description: "Bougie cire végétale 70h" },
+                    { name: "Set pierres chakras", price: "49€", description: "7 pierres naturelles polies" },
+                    { name: "Bracelet magnétique", price: "89€", description: "Bracelet thérapeutique titane" },
+                    { name: "Théière fonte japonaise", price: "129€", description: "Théière traditionnelle 1.2L" }
+                ]
+            },
+            {
+                id: 10,
+                title: "Animaux de Compagnie",
+                emoji: "🐕",
+                description: "Cadeaux et accessoires pour nos amis à quatre pattes",
+                products: [
+                    { name: "Niche design moderne", price: "399€", description: "Niche bois écologique toit végétalisé" },
+                    { name: "Distributeur croquettes connecté", price: "199€", description: "Distributeur app contrôle caméra" },
+                    { name: "Collier GPS Tractive", price: "49€", description: "Localisation temps réel étanche" },
+                    { name: "Arbre à chat géant", price: "289€", description: "Arbre 180cm 3 étages griffoirs" },
+                    { name: "Coussin chauffant", price: "69€", description: "Coussin thermostatique lavable" },
+                    { name: "Jouet puzzle Nina Ottosson", price: "39€", description: "Jeu stimulation mentale niveau 2" },
+                    { name: "Laisse rétractable Flexi", price: "45€", description: "Laisse 8m système freinage" },
+                    { name: "Fontaine eau céramique", price: "89€", description: "Fontaine circulation continue 2L" },
+                    { name: "Manteau imperméable", price: "59€", description: "Veste réfléchissante respirante" },
+                    { name: "Transport voiture", price: "129€", description: "Siège auto sécurisé homologué" }
+                ]
+            }
+        ];
+
+        // Fonctions de navigation
+        function showHome() {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById('home-page').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function showArticles() {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById('articles-page').classList.add('active');
+            generateArticleCards();
+            window.scrollTo(0, 0);
+        }
+
+        function showArticle(articleId) {
+            const article = articles.find(a => a.id === articleId);
+                        if (!article) return;
+
+            // Cacher toutes les pages
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+
+            // Créer la page détail pour cet article
+            let detailContainer = document.getElementById('article-detail-pages');
+            detailContainer.innerHTML = `
+                <div class="page active">
+                    <section class="articles-page">
+                        <div class="container">
+                            <button class="back-btn" onclick="showArticles()">
+                                <i class="fas fa-arrow-left"></i> Retour aux articles
+                            </button>
+                            <h2 class="text-center mb-5" style="font-size: 2.5rem; color: var(--christmas-green);">
+                                ${article.emoji} ${article.title}
+                            </h2>
+                            <p class="text-center mb-4">${article.description}</p>
+                            <div class="row">
+                                ${article.products.map((product, index) => `
+                                    <div class="col-md-6">
+                                        <div class="product-card">
+                                            <div class="product-number">${index + 1}</div>
+                                            <div class="product-title">${product.name}</div>
+                                            <p>${product.description}</p>
+                                            <div class="product-price">${product.price}</div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            `;
+
+            window.scrollTo(0, 0);
+        }
+
+        // Générer les cartes d'articles sur la page Articles
+        function generateArticleCards() {
+            const container = document.getElementById('articles-container');
+            container.innerHTML = '';
+            articles.forEach(article => {
+                const card = document.createElement('div');
+                card.className = 'col-md-4';
+                card.innerHTML = `
+                    <div class="article-card" onclick="showArticle(${article.id})">
+                        <div class="article-header text-center">
+                            <div class="article-emoji">${article.emoji}</div>
+                        </div>
+                        <div class="article-content">
+                            <div class="article-title">${article.title}</div>
+                            <div class="article-description">${article.description}</div>
+                            <div class="product-count">${article.products.length} produits</div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+    </script>
+</body>
+</html>
